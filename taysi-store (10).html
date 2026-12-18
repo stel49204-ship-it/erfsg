@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taysi Store — магазин MM2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0607;--panel:#160d10;--panel2:#22131a;--red:#ef4444;--red2:#dc2626;--red3:#991b1b;--text:#f7ecec;--muted:#c39a9f;--border:#3d1f26}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:70px}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.5),transparent 70%);animation:float linear infinite}
+@keyframes float{0%{transform:translateY(100vh);opacity:0}10%{opacity:.8}90%{opacity:.4}100%{transform:translateY(-10vh);opacity:0}}
+header{position:relative;z-index:2;padding:18px 16px 8px;text-align:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#f87171,#ef4444,#b91c1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(239,68,68,.55))}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.tab{position:relative;font-size:15px;font-weight:700;padding:12px 20px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;transition:all .2s}
+.tab:hover{background:rgba(239,68,68,.15);color:#fff}
+.tab.act{background:linear-gradient(135deg,var(--red2),var(--red3));color:#fff;box-shadow:0 6px 22px rgba(220,38,38,.5)}
+.dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
+main{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:20px 14px 40px}
+.btn{font-size:17px;font-weight:800;padding:15px 32px;border-radius:14px;border:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red3));box-shadow:0 8px 30px rgba(220,38,38,.45);transition:all .2s;letter-spacing:.3px}
+.btn:hover{box-shadow:0 12px 42px rgba(239,68,68,.6);transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;border:2px solid rgba(239,68,68,.55);color:#fca5a5;box-shadow:none}
+.btn.ghost:hover{background:rgba(239,68,68,.14);border-color:var(--red);color:#fff}
+.btn.danger{background:linear-gradient(135deg,#7f1d1d,#450a0a);border:2px solid rgba(239,68,68,.4);box-shadow:none}
+.btn.sm{font-size:14px;padding:10px 18px;border-radius:10px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;transition:all .25s}
+.card:hover{border-color:rgba(239,68,68,.5);box-shadow:0 8px 30px rgba(239,68,68,.18);transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.item-img{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#241318;display:block}
+.img-ph{width:100%;height:150px;border-radius:12px;background:linear-gradient(135deg,#2a1218,#1a0d11);display:flex;align-items:center;justify-content:center;font-size:40px;color:#5c2733}
+.item-name{font-size:17px;font-weight:800;margin:10px 0 4px}
+.item-price{font-size:19px;font-weight:900;background:linear-gradient(90deg,#f87171,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 10px}
+.item-desc{font-size:13.5px;color:var(--muted);margin-bottom:12px;min-height:18px}
+.mt{margin-top:12px}.mt8{margin-top:8px}
+input,textarea{width:100%;font-size:16px;padding:13px 15px;border-radius:12px;border:2px solid var(--border);background:var(--panel2);color:var(--text);outline:none;transition:border .2s}
+input:focus,textarea:focus{border-color:var(--red)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px;font-weight:600}
+h2.sec{font-size:22px;margin-bottom:14px;font-weight:900}
+h2.sec span{color:var(--red)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:9px}
+.b-new{background:rgba(250,204,21,.15);color:#facc15;border:1px solid rgba(250,204,21,.4)}
+.b-done{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.b-dec{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:120px}
+.chat-wrap{display:grid;grid-template-columns:230px 1fr;gap:14px;height:540px}
+.dlist{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow-y:auto;padding:6px}
+.dialog{display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;cursor:pointer;transition:background .15s;position:relative}
+.dialog:hover{background:rgba(239,68,68,.1)}
+.dialog.act{background:linear-gradient(135deg,rgba(220,38,38,.25),rgba(153,27,27,.15))}
+.ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--red2),var(--red3));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0}
+.dname{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlast{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dunread{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:20px;height:20px;border-radius:10px;background:var(--red);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.chatbox{background:var(--panel);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:13px 16px;border-bottom:1px solid var(--border);font-weight:800;display:flex;align-items:center;gap:10px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px}
+.msg .mtext{font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.msg .mtime{font-size:10.5px;opacity:.6;margin-top:4px}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--red2),var(--red3));border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:#2b171d;border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.chat-input input{flex:1}
+.chat-empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+@media(max-width:720px){.chat-wrap{grid-template-columns:1fr;height:auto}.dlist{max-height:170px}.chatbox{height:380px}}
+.stars{display:flex;gap:6px;font-size:34px;cursor:pointer;user-select:none;margin:4px 0 10px}
+.stars span{color:#4a2530;transition:all .15s}
+.stars span.on{color:#ef4444;text-shadow:0 0 14px rgba(239,68,68,.7)}
+.rev{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--panel2);margin-bottom:10px}
+.rev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rev-tg{font-weight:800;font-size:14px}
+.rev-stars{color:#ef4444;letter-spacing:2px}
+.rev-text{font-size:14.5px;color:var(--text)}
+.overlay{position:fixed;inset:0;background:rgba(5,2,3,.7);backdrop-filter:blur(6px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;max-width:420px;width:100%;animation:pop .25s ease;max-height:88vh;overflow-y:auto}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:19px;margin-bottom:12px;font-weight:900}
+.mtitle{font-size:22px;font-weight:900;background:linear-gradient(90deg,#f87171,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:linear-gradient(135deg,var(--red2),var(--red3));color:#fff;font-weight:700;font-size:15px;padding:14px 26px;border-radius:14px;box-shadow:0 10px 40px rgba(220,38,38,.5);z-index:99;animation:pop .25s ease}
+.err{color:#fca5a5;font-size:14px;margin-top:8px;font-weight:600}
+.guar{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.55}
+.vis{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.vis .ua{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<header>
+  <div class="logo">TAYSİ STORE</div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div id="modals"></div>
+<script>
+const $=s=>document.querySelector(s);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const ADMIN_SHA='051d624e01488b57766c08da623b887eb7ddc00e1edf13d9b3eb2cc3c8abcbe5';const ADMIN_FNV='a621eef4';
+const DEF={guarantee:'Гарантия на покупки: все предметы передаются честно и в кратчайший срок.\nЕсли возникла проблема — напиши в поддержку, поможем.',adminTg:''};
+const S=()=>Object.assign({},DEF,get('ts_settings',{}));
+let tab='shop',adminTab='items',myTg=get('ts_my_tg',''),auth=get('ts_auth',false),buyerChat=null,adminChat=null,loginErr='';
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function modal(html){$('#modals').innerHTML=`<div class="overlay"><div class="modal">${html}</div></div>`}
+function closeModal(){$('#modals').innerHTML=''}
+function recordVisit(){if(!sessionStorage.getItem('ts_v')){const v=get('ts_visits',[]);v.unshift({t:Date.now(),ua:navigator.userAgent});set('ts_visits',v.slice(0,200));sessionStorage.setItem('ts_v','1')}}
+function buyerUnread(){if(!myTg)return 0;return get('ts_chats',[]).filter(c=>c.tg.toLowerCase()===myTg.trim().toLowerCase()).reduce((a,c)=>a+c.messages.filter(m=>m.from==='admin'&&!m.read).length,0)}
+function adminUnread(){return get('ts_chats',[]).reduce((a,c)=>a+c.messages.filter(m=>m.from==='user'&&!m.read).length,0)}
+function renderNav(){
+ const n=$('#nav');
+ if(auth){n.innerHTML=`<button class="tab ${adminTab==='items'?'act':''}" onclick="setAdminTab('items')">Предметы</button><button class="tab ${adminTab==='orders'?'act':''}" onclick="setAdminTab('orders')">Заказы</button><button class="tab ${adminTab==='reviews'?'act':''}" onclick="setAdminTab('reviews')">Отзывы${adminUnread()?'<span class="dot"></span>':''}</button><button class="tab ${adminTab==='chats'?'act':''}" onclick="setAdminTab('chats')">Чаты${adminUnread()?'<span class="dot"></span>':''}</button><button class="tab ${adminTab==='visits'?'act':''}" onclick="setAdminTab('visits')">Посетители</button><button class="tab ${adminTab==='settings'?'act':''}" onclick="setAdminTab('settings')">Настройки</button><button class="tab danger-tab" onclick="logout()" style="color:#fca5a5">Выйти</button>`;return}
+ const u=buyerUnread();
+ n.innerHTML=`<button class="tab ${tab==='shop'?'act':''}" onclick="setTab('shop')">Магазин</button><button class="tab ${tab==='orders'?'act':''}" onclick="setTab('orders')">Мои заказы</button><button class="tab ${tab==='reviews'?'act':''}" onclick="setTab('reviews')">Отзывы</button><button class="tab ${tab==='support'?'act':''}" onclick="setTab('support')">Гарантия и поддержка</button><button class="tab ${tab==='chats'?'act':''}" onclick="setTab('chats')">Чаты${u?'<span class="dot"></span>':''}</button><button class="tab" onclick="openLogin()" style="color:#fca5a5">Кабинет создателя</button>`;
+}
+function setTab(t){tab=t;render()}
+function setAdminTab(t){adminTab=t;render()}
+function logout(){auth=false;set('ts_auth',false);tab='shop';render()}
+function openLogin(){modal(`<h3>Кабинет создателя</h3><input id="code" type="password" inputmode="numeric" placeholder="Код доступа" autocomplete="off"><div id="lerr" class="err"></div><div class="mt"><button class="btn wide" onclick="tryLogin()">Войти</button></div><div class="mt8"><button class="btn ghost wide sm" onclick="closeModal()">Отмена</button></div>`);const c=$('#code');c.focus();c.addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin()})}
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
+async function shaHex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function tryLogin(){
+ const code=($('#code').value||'').trim();
+ let ok=fnv(code)===ADMIN_FNV;
+ if(!ok&&window.crypto&&crypto.subtle){try{ok=await shaHex(code)===ADMIN_SHA}catch(e){}}
+ if(ok){auth=true;set('ts_auth',true);closeModal();render();toast('Добро пожаловать в кабинет!')}
+ else{$('#lerr').textContent='Неверный код'}
+}
+/* ---------- общие ---------- */
+function bubble(m,viewer){const mine=(m.from==='user')===(viewer==='buyer');return`<div class="msg ${mine?'me':'them'}"><div class="mtext">${esc(m.text)}</div><div class="mtime">${fmt(m.t)}</div></div>`}
+function lastMsg(c){return c.messages.length?c.messages[c.messages.length-1]:null}
+function chatPane(dialogs,active,pick,send,viewer){
+ let list=dialogs.map(c=>{const l=lastMsg(c);const un=c.messages.filter(m=>m.from===(viewer==='buyer'?'admin':'user')&&!m.read).length;return`<div class="dialog ${active===c.tg?'act':''}" onclick="${pick}('${esc(c.tg).replace(/'/g,"\\'")}')"><div class="ava">${esc(c.tg[0]||'?').toUpperCase()}</div><div class="grow" style="min-width:0"><div class="dname">${esc(c.tg)}</div><div class="dlast">${l?esc(l.text).slice(0,40):''}</div></div>${un?`<div class="dunread">${un}</div>`:''}</div>`}).join('');
+ const act=dialogs.find(c=>c.tg===active);
+ let box='';
+ if(act){
+  box=`<div class="chatbox"><div class="chat-head"><div class="ava" style="width:34px;height:34px;font-size:14px">${esc(act.tg[0]||'?').toUpperCase()}</div>${esc(act.tg)}</div><div class="msgs" id="msgs">${act.messages.map(m=>bubble(m,viewer)).join('')}</div><div class="chat-input"><input id="chat-in" placeholder="Сообщение..." autocomplete="off"><button class="btn sm" onclick="${send}()">Отправить</button></div></div>`;
+ }else{box=`<div class="chatbox"><div class="chat-empty">Выбери диалог слева</div></div>`}
+ return`<div class="chat-wrap"><div class="dlist">${list||'<div class="chat-empty" style="padding:20px">Пока нет диалогов</div>'}</div>${box}</div>`;
+}
+function bindChatInput(fn){const i=$('#chat-in');if(!i)return;i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter')fn()})}
+function scrollMsgs(){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+/* ---------- клиент ---------- */
+function render(){
+ renderNav();const a=$('#app');
+ if(auth){renderAdmin();return}
+ if(tab==='shop')renderShop(a);
+ else if(tab==='orders')renderOrders(a);
+ else if(tab==='reviews')renderReviews(a);
+ else if(tab==='support')renderSupport(a);
+ else if(tab==='chats')renderBuyerChats(a);
+}
+function renderShop(a){
+ const items=get('ts_items',[]);
+ a.innerHTML=`<h2 class="sec">Каталог <span>предметов</span></h2>`+(items.length?`<div class="grid">${items.map(it=>`<div class="card">${it.img?`<img class="item-img" src="${esc(it.img)}" alt="">`:'<div class="img-ph">📦</div>'}<div class="item-name">${esc(it.name)}</div><div class="item-price">${esc(it.price)}</div>${it.desc?`<div class="item-desc">${esc(it.desc)}</div>`:''}<button class="btn wide" onclick="buy('${it.id}')">Купить</button></div>`).join('')}</div>`:`<div class="empty">Пока предметов нет. Загляни позже!</div>`);
+}
+function buy(id){
+ const it=get('ts_items',[]).find(x=>x.id===id);if(!it)return;
+ const adm=S().adminTg;
+ modal(`<h3>Покупка: ${esc(it.name)}</h3><div class="hint">Цена: <b style="color:#f87171">${esc(it.price)}</b></div><label>Твой ник в Telegram</label><input id="btg" placeholder="@nickname" value="${esc(myTg)}">${adm?`<div class="hint">После отправки заявки напиши создателю в Telegram: <b style="color:#fca5a5">@${esc(adm)}</b></div>`:'<div class="hint">Создатель ещё не указал свой Telegram в кабинете.</div>'}<div class="mt"><button class="btn wide" onclick="submitBuy('${id}')">Отправить заявку</button></div><div class="mt8"><button class="btn ghost wide sm" onclick="closeModal()">Отмена</button></div>`);
+}
+function submitBuy(id){
+ const tg=($('#btg').value||'').trim();if(!tg){$('#btg').style.borderColor='#ef4444';return}
+ const it=get('ts_items',[]).find(x=>x.id===id);
+ const o=get('ts_orders',[]);o.unshift({id:uid(),tg,item:it.name,price:it.price,status:'new',t:Date.now()});set('ts_orders',o);
+ myTg=tg;set('ts_my_tg',tg);closeModal();toast('Заявка отправлена! Жди подтверждения');render();
+}
+function renderOrders(a){
+ a.innerHTML=`<h2 class="sec">Мои <span>заказы</span></h2><label>Ник в Telegram, под которым покупал</label><div class="row"><input id="otg" class="grow" placeholder="@nickname" value="${esc(myTg)}"><button class="btn" onclick="showOrders()">Показать</button></div><div id="olist" class="mt"></div>`;
+ showOrders();
+}
+function showOrders(){
+ myTg=($('#otg').value||'').trim();set('ts_my_tg',myTg);
+ const st={new:['Ожидает подтверждения','b-new'],done:['Выполнен','b-done'],declined:['Отклонён','b-dec']};
+ const list=get('ts_orders',[]).filter(o=>o.tg.trim().toLowerCase()===myTg.trim().toLowerCase());
+ $('#olist').innerHTML=list.length?list.map(o=>`<div class="card mt8"><div class="row"><b style="font-size:16px">${esc(o.item)}</b><span class="badge ${st[o.status][1]}">${st[o.status][0]}</span></div><div class="hint">Цена: ${esc(o.price)} · ${fmt(o.t)}</div></div>`).join(''):`<div class="empty mt">Заказов пока нет${myTg?'':' — введи ник'}</div>`;
+}
+function renderReviews(a){
+ const revs=get('ts_reviews',[]).filter(r=>r.status==='published');
+ a.innerHTML=`<h2 class="sec">Отзывы <span>покупателей</span></h2><button class="btn" onclick="openReview()">Оставить отзыв</button><div class="mt">${revs.length?revs.map(r=>`<div class="rev"><div class="rev-head"><span class="rev-tg">${esc(r.tg)}</span><span class="rev-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span></div><div class="rev-text">${esc(r.text)}</div></div>`).join(''):'<div class="empty">Отзывов пока нет — стань первым!</div>'}</div>`;
+}
+function openReview(){
+ modal(`<h3>Оставить отзыв</h3><label>Твой ник в Telegram</label><input id="rtg" placeholder="@nickname" value="${esc(myTg)}"><label>Оценка</label><div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<span data-s="${i}" onclick="pickStar(${i})">★</span>`).join('')}</div><label>Текст отзыва</label><textarea id="rtext" rows="4" placeholder="Расскажи о покупке..."></textarea><div class="mt"><button class="btn wide" onclick="submitReview()">Отправить отзыв</button></div><div class="mt8"><button class="btn ghost wide sm" onclick="closeModal()">Отмена</button></div>`);
+}
+let selStar=5;function pickStar(i){selStar=i;[...document.querySelectorAll('#stars span')].forEach(s=>s.classList.toggle('on',+s.dataset.s<=i))}
+function submitReview(){
+ const tg=($('#rtg').value||'').trim(),text=($('#rtext').value||'').trim();
+ if(!tg||!text){toast('Заполни ник и текст');return}
+ const r=get('ts_reviews',[]);r.unshift({id:uid(),tg,text,stars:selStar,status:'pending',t:Date.now()});set('ts_reviews',r);
+ myTg=tg;set('ts_my_tg',tg);closeModal();toast('Спасибо за отзыв!');render();
+}
+function renderSupport(a){
+ const g=S();
+ a.innerHTML=`<h2 class="sec">Гарантия <span>и поддержка</span></h2><div class="guar">${esc(g.guarantee)}</div>${g.adminTg?`<div class="hint mt">Telegram создателя: <b style="color:#fca5a5">@${esc(g.adminTg)}</b></div>`:''}<h2 class="sec mt">Написать <span>в поддержку</span></h2><label>Твой ник в Telegram</label><input id="stg" placeholder="@nickname" value="${esc(myTg)}"><label>Сообщение</label><textarea id="stext" rows="3" placeholder="Опиши проблему..."></textarea><div class="mt"><button class="btn" onclick="submitSupport()">Отправить</button></div><div class="hint">Ответ придёт во вкладку «Чаты».</div>`;
+}
+function submitSupport(){
+ const tg=($('#stg').value||'').trim(),text=($('#stext').value||'').trim();
+ if(!tg||!text){toast('Заполни ник и сообщение');return}
+ const cs=get('ts_chats',[]);let c=cs.find(x=>x.tg.toLowerCase()===tg.toLowerCase());
+ if(!c){c={tg:tg.toLowerCase().replace('@',''),messages:[]};cs.unshift(c)}
+ c.messages.push({from:'user',text,t:Date.now(),read:false});set('ts_chats',cs);
+ myTg=tg;set('ts_my_tg',tg);toast('Отправлено! Жди ответа в чатах');render();
+}
+function renderBuyerChats(a){
+ if(!myTg.trim()){a.innerHTML=`<h2 class="sec">Чаты</h2><label>Твой ник в Telegram</label><div class="row"><input id="ctg" class="grow" placeholder="@nickname"><button class="btn" onclick="enterChatTg()">Открыть чаты</button></div>`;return}
+ const cs=get('ts_chats',[]).filter(c=>c.tg.toLowerCase()===myTg.trim().toLowerCase());
+ if(!buyerChat&&cs.length)buyerChat=cs[0].tg;
+ cs.forEach(c=>{if(c.tg===buyerChat)c.messages.forEach(m=>{if(m.from==='admin')m.read=true})});set('ts_chats',get('ts_chats',[]));
+ a.innerHTML=`<h2 class="sec">Чаты</h2><div class="hint mt8" style="margin-bottom:12px">Твой ник: <b>${esc(myTg)}</b> <button class="btn ghost sm" onclick="myTg='';set('ts_my_tg','');render()">Сменить</button></div>`+chatPane(cs,buyerChat,'pickBuyerChat','sendBuyer','buyer');
+ scrollMsgs();bindChatInput(sendBuyer);
+}
+function pickBuyerChat(tg){buyerChat=tg;render()}
+function sendBuyer(){
+ const i=$('#chat-in'),t=(i.value||'').trim();if(!t)return;
+ const cs=get('ts_chats',[]);const c=cs.find(x=>x.tg===buyerChat);c.messages.push({from:'user',text:t,t:Date.now(),read:false});set('ts_chats',cs);render();
+}
+/* ---------- кабинет ---------- */
+function renderAdmin(){
+ const a=$('#app');
+ if(!auth){
+  a.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><h2 class="sec">Кабинет <span>создателя</span></h2><p style="color:var(--muted);margin-bottom:14px">Введите код доступа</p><input id="code2" type="password" inputmode="numeric" placeholder="••••••" autocomplete="off"><div id="lerr2" class="err"></div><div class="mt"><button class="btn wide" onclick="tryLogin2()">Войти</button></div></div>`;
+  const c=$('#code2');c.focus();c.addEventListener('keydown',e=>{if(e.key==='Enter')tryLogin2()});return;
+ }
+ if(adminTab==='items')renderAdminItems(a);
+ else if(adminTab==='orders')renderAdminOrders(a);
+ else if(adminTab==='reviews')renderAdminReviews(a);
+ else if(adminTab==='chats')renderAdminChats(a);
+ else if(adminTab==='visits')renderAdminVisits(a);
+ else renderAdminSettings(a);
+}
+function tryLogin2(){
+ const code=($('#code2').value||'').trim();let ok=fnv(code)===ADMIN_FNV;
+ if(!ok&&window.crypto&&crypto.subtle){shaHex(code).then(s=>{if(s===ADMIN_SHA){auth=true;set('ts_auth',true);render();toast('Добро пожаловать в кабинет!')}else $('#lerr2').textContent='Неверный код'});return}
+ if(ok){auth=true;set('ts_auth',true);render();toast('Добро пожаловать в кабинет!')}else $('#lerr2').textContent='Неверный код';
+}
+function renderAdminItems(a){
+ const items=get('ts_items',[]);
+ a.innerHTML=`<h2 class="sec">Предметы <span>магазина</span></h2><div class="card"><h3 style="font-weight:800;margin-bottom:6px">Добавить предмет</h3><label>Название</label><input id="iname" placeholder="Например: Chroma Luger"><label>Ссылка на картинку</label><input id="iimg" placeholder="https://... (jpg/png/gif)" oninput="prevImg()"><div id="prev" class="mt8"></div><label>Цена</label><input id="iprice" placeholder="Например: 250₽"><label>Описание</label><input id="idesc" placeholder="Необязательно"><div class="mt"><button class="btn" onclick="addItem()">Добавить предмет</button></div></div><div class="mt">${items.length?`<div class="grid">${items.map(it=>`<div class="card">${it.img?`<img class="item-img" src="${esc(it.img)}" alt="">`:'<div class="img-ph">📦</div>'}<div class="item-name">${esc(it.name)}</div><div class="item-price">${esc(it.price)}</div>${it.desc?`<div class="item-desc">${esc(it.desc)}</div>`:''}<button class="btn danger wide sm" onclick="delItem('${it.id}')">Удалить</button></div>`).join('')}</div>`:'<div class="empty">Предметов пока нет</div>'}</div>`;
+}
+function prevImg(){const u=$('#iimg').value.trim();$('#prev').innerHTML=u?`<img class="item-img" style="width:120px" src="${esc(u)}" onerror="this.style.display='none'" onload="this.style.display='block'">`:''}
+function addItem(){
+ const n=$('#iname').value.trim(),img=$('#iimg').value.trim(),p=$('#iprice').value.trim(),d=$('#idesc').value.trim();
+ if(!n||!p){toast('Нужны название и цена');return}
+ const items=get('ts_items',[]);items.push({id:uid(),name:n,img:img,price:p,desc:d});set('ts_items',items);toast('Предмет добавлен');render();
+}
+function delItem(id){set('ts_items',get('ts_items',[]).filter(x=>x.id!==id));render()}
+function renderAdminOrders(a){
+ const os=get('ts_orders',[]);
+ const st={new:['Ожидает','b-new'],done:['Выполнен','b-done'],declined:['Отклонён','b-dec']};
+ a.innerHTML=`<h2 class="sec">Заказы</h2><div class="card"><h3 style="font-weight:800">Выставить заказ вручную</h3><div class="row mt"><input id="motg" class="grow" placeholder="Ник покупателя в Telegram"><input id="moitem" class="grow" placeholder="Предмет"><input id="moprice" class="grow" placeholder="Цена"><button class="btn sm" onclick="addManual()">Добавить</button></div></div><div class="mt">${os.length?os.map(o=>`<div class="card mt8"><div class="row"><b style="min-width:120px">${esc(o.tg)}</b><span style="color:var(--muted);font-size:14px">${esc(o.item)} · ${esc(o.price)}</span><span class="badge ${st[o.status][1]}">${st[o.status][0]}</span>${o.status==='new'?`<button class="btn sm" onclick="setOrder('${o.id}','done')">Подтвердить</button><button class="btn danger sm" onclick="setOrder('${o.id}','declined')">Отклонить</button>`:''}</div><div class="hint">${fmt(o.t)}</div></div>`).join(''):'<div class="empty">Заказов пока нет</div>'}</div>`;
+}
+function setOrder(id,s){const o=get('ts_orders',[]);const x=o.find(y=>y.id===id);if(x)x.status=s;set('ts_orders',o);render()}
+function addManual(){
+ const tg=($('#motg').value||'').trim(),it=($('#moitem').value||'').trim(),p=($('#moprice').value||'').trim();
+ if(!tg||!it||!p){toast('Заполни все поля');return}
+ const o=get('ts_orders',[]);o.unshift({id:uid(),tg,item:it,price:p,status:'done',t:Date.now()});set('ts_orders',o);toast('Заказ добавлен');render();
+}
+function renderAdminReviews(a){
+ const rs=get('ts_reviews',[]);
+ const pend=rs.filter(r=>r.status==='pending'),pub=rs.filter(r=>r.status==='published');
+ a.innerHTML=`<h2 class="sec">Отзывы <span>(модерация)</span></h2><h3 style="font-weight:800;margin:6px 0 10px">Новые отзывы</h3>${pend.length?pend.map(r=>`<div class="rev"><div class="rev-head"><span class="rev-tg">${esc(r.tg)}</span><span class="rev-stars">${'★'.repeat(r.stars)}</span></div><div class="rev-text">${esc(r.text)}</div><div class="row mt8"><button class="btn sm" onclick="pubRev('${r.id}')">Опубликовать</button><button class="btn danger sm" onclick="delRev('${r.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">Новых отзывов нет</div>'}<h3 style="font-weight:800;margin:18px 0 10px">Опубликованные</h3>${pub.length?pub.map(r=>`<div class="rev"><div class="rev-head"><span class="rev-tg">${esc(r.tg)}</span><span class="rev-stars">${'★'.repeat(r.stars)}</span></div><div class="rev-text">${esc(r.text)}</div><div class="mt8"><button class="btn danger sm" onclick="delRev('${r.id}')">Удалить</button></div></div>`).join(''):'<div class="empty">Пусто</div>'}`;
+}
+function pubRev(id){const r=get('ts_reviews',[]);const x=r.find(y=>y.id===id);if(x)x.status='published';set('ts_reviews',r);toast('Отзыв опубликован');render()}
+function delRev(id){set('ts_reviews',get('ts_reviews',[]).filter(x=>x.id!==id));render()}
+function renderAdminChats(a){
+ const cs=get('ts_chats',[]);
+ if(!adminChat&&cs.length)adminChat=cs[0].tg;
+ cs.forEach(c=>{if(c.tg===adminChat)c.messages.forEach(m=>{if(m.from==='user')m.read=true})});set('ts_chats',get('ts_chats',[]));
+ a.innerHTML=`<h2 class="sec">Чаты <span>с покупателями</span></h2>`+chatPane(cs,adminChat,'pickAdminChat','sendAdmin','admin');
+ scrollMsgs();bindChatInput(sendAdmin);
+}
+function pickAdminChat(tg){adminChat=tg;render()}
+function sendAdmin(){
+ const i=$('#chat-in'),t=(i.value||'').trim();if(!t)return;
+ const cs=get('ts_chats',[]);const c=cs.find(x=>x.tg===adminChat);c.messages.push({from:'admin',text:t,t:Date.now(),read:true});set('ts_chats',cs);render();
+}
+function renderAdminVisits(a){
+ const v=get('ts_visits',[]);
+ a.innerHTML=`<h2 class="sec">Кто <span>заходил на сайт</span></h2><div class="row"><span class="badge b-done">Всего визитов: ${v.length}</span><button class="btn danger sm" onclick="set('ts_visits',[]);render()">Очистить</button></div><div class="card mt">${v.length?v.slice(0,50).map(x=>`<div class="vis"><span>${fmt(x.t)}</span><span class="ua">${esc(x.ua.slice(0,60))}</span></div>`).join(''):'<div class="empty">Пока никто не заходил</div>'}</div><div class="hint mt">На сайтах без сервера визиты записываются в браузере каждого посетителя — для полной статистики по всем посетителям нужен внешний счётчик.</div>`;
+}
+function renderAdminSettings(a){
+ const g=S();
+ a.innerHTML=`<h2 class="sec">Настройки</h2><div class="card"><label>Твой Telegram (его увидят покупатели при покупке)</label><input id="stgadmin" placeholder="nickname" value="${esc(g.adminTg)}"><label>Текст гарантии</label><textarea id="sguar" rows="6">${esc(g.guarantee)}</textarea><div class="mt"><button class="btn" onclick="saveSettings()">Сохранить</button></div></div>`;
+}
+function saveSettings(){
+ set('ts_settings',{adminTg:($('#stgadmin').value||'').trim().replace('@',''),guarantee:$('#sguar').value||DEF.guarantee});toast('Настройки сохранены');
+}
+/* ---------- фон и запуск ---------- */
+(function(){const b=$('#bg');for(let i=0;i<22;i++){const p=document.createElement('div');p.className='pt';const s=2+Math.random()*5;p.style.cssText=`width:${s*6}px;height:${s*6}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;b.appendChild(p)}})();
+recordVisit();render();
+</script>
+</body>
+</html>
